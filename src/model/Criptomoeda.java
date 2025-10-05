@@ -1,4 +1,4 @@
-import java.sql.Connection;
+package model;
 
 public class Criptomoeda {
     private Integer idCript;

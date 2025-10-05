@@ -1,3 +1,5 @@
+package model;
+
 public class Aplicacao {
     private int id;
     private static int contadorAplicacao = 0;

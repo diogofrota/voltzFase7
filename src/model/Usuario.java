@@ -1,3 +1,5 @@
+package model;
+
 public class Usuario {
     private int id;
     private static int contadorUsuario = 0;
@@ -66,7 +68,7 @@ public class Usuario {
 
     @Override
     public String toString() {
-        return "Usuario{" +
+        return "model.Usuario{" +
                 "id=" + id +
                 ", nome='" + nome + '\'' +
                 ", cpf='" + cpf + '\'' +
