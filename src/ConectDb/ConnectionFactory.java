@@ -5,9 +5,10 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public final class ConnectionFactory {
-    private static final String URL  = "xxx";
-    private static final String USER = "xxx";
-    private static final String PASS = "xxx";
+    private static final String URL  = "x";
+    private static final String USER = "x";
+    private static final String PASS = "x";
+
 
     private ConnectionFactory() {}
 

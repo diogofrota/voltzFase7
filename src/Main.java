@@ -53,6 +53,7 @@ public class Main {
             System.out.println("2) Listar");
             System.out.println("3) Atualizar (telefone)");
             System.out.println("4) Remover");
+            System.out.println("5) Buscar usuário pelo CPF: ");
             System.out.println("0) Voltar");
             System.out.print("Escolha: ");
 
@@ -62,6 +63,7 @@ public class Main {
                 case 2 -> DAO.UsuariDAO.listarUsuarios();
                 case 3 -> DAO.UsuariDAO.atualizarTelefoneUsuario();
                 case 4 -> DAO.UsuariDAO.excluirUsuario();
+                case 5 -> DAO.UsuariDAO.buscarUsuarioPorCPF();
                 case 0 -> {
                     return;
                 }
@@ -80,6 +82,7 @@ public class Main {
             System.out.println("2) Listar");
             System.out.println("3) Atualizar");
             System.out.println("4) Remover");
+            System.out.println("5) Buscar Cripto pela Sigla: ");
             System.out.println("0) Voltar");
             System.out.print("Escolha: ");
 
@@ -89,6 +92,7 @@ public class Main {
                 case 2 -> DAO.CriptoDAO.listarCriptomoedas();
                 case 3 -> DAO.CriptoDAO.atualizarPrecoCriptomoeda();
                 case 4 -> DAO.CriptoDAO.excluirCriptomoeda();
+                case 5 -> DAO.CriptoDAO.buscarCriptomoedaPorSigla();
                 case 0 -> {
                     return;
                 }

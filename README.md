@@ -1,141 +1,132 @@
-# 🪙 AtivFase6 — Sistema de Investimentos em Criptomoedas
+# Projeto Voltz – Sprint 7
+Sistema de gerenciamento com menus, submenus e integração com banco de dados.
 
-## 📘 Descrição Geral
+## 🗂️ Estrutura Geral do Sistema
+O projeto foi desenvolvido em Java seguindo o padrão de organização em pacotes, separando responsabilidades em camadas distintas. A estrutura contempla:
 
-O **AtivFase6** é um sistema em **Java** desenvolvido como projeto acadêmico na **FIAP**, com o objetivo de simular uma aplicação de **investimentos em criptomoedas**.  
-O sistema permite o **cadastro, listagem, atualização e exclusão** de usuários, criptomoedas e aplicações financeiras, utilizando o padrão **DAO (Data Access Object)** e conexão com banco de dados via **JDBC**.
-
-A aplicação foi estruturada seguindo boas práticas de **modularização**, **camadas separadas por responsabilidade** e **organização por pacotes**.
-
----
-
-## 🧩 Funcionalidades Principais
-
-### 👤 Usuário
-- Criar novo usuário  
-- Listar usuários cadastrados  
-- Atualizar telefone de um usuário existente  
-- Excluir usuário  
-
-### 💰 Criptomoeda
-- Cadastrar nova criptomoeda  
-- Listar criptomoedas disponíveis  
-- Atualizar valor de uma criptomoeda  
-- Excluir criptomoeda  
-
-### 📊 Aplicação
-- Criar nova aplicação de investimento (associando usuário e criptomoeda)  
-- Listar aplicações realizadas  
-- Excluir uma aplicação existente  
+- **ConectDb** – contém a classe de conexão com o banco de dados.
+- **DAO** – concentra todas as operações de acesso aos dados (CRUD).
+- **model** – representa as entidades do sistema: Usuário, Criptomoeda e Aplicação.
+- **Validador** – inclui regras de validação necessárias antes de gravar ou ler do banco.
+- **Main** – ponto central do sistema, responsável pelos menus e execução do fluxo principal.
+- **db** (ddl/dml) – scripts de criação e manipulação do banco de dados.
 
 ---
 
-## 🏗️ Estrutura do Projeto
+## 📌 Requisitos Atendidos (exigência do professor)
 
-```
-ativFase6/
- ├── src/
- │   ├── ConectDb/
- │   │   └── ConnectionFactory.java        # Classe de conexão com o banco de dados
- │   │
- │   ├── DAO/
- │   │   ├── AplicaDAO.java               # CRUD de Aplicações
- │   │   ├── CriptoDAO.java               # CRUD de Criptomoedas
- │   │   └── UsuariDAO.java               # CRUD de Usuários
- │   │
- │   ├── model/
- │   │   ├── Aplicacao.java               # Classe modelo de Aplicação
- │   │   ├── Criptomoeda.java             # Classe modelo de Criptomoeda
- │   │   ├── Usuario.java                 # Classe modelo de Usuário
- │   │   └── Main.java                    # Menu principal (console)
- │
- ├── db/                                  # Scripts SQL (opcional)
- ├── pom.xml                              # Configurações Maven
- ├── readme.md                            # Este arquivo
- └── .gitignore
-```
+### ✔️ Classe Main como programa principal
+A classe `Main` é responsável por iniciar o sistema, exibir o menu principal e direcionar o usuário para os submenus.
+
+### ✔️ Sistema com menus e submenus
+O programa apresenta um **menu principal**, que contém três módulos:
+
+1. Usuário
+2. Criptomoeda
+3. Aplicação
+
+Cada módulo possui um submenu próprio contendo opções de:
+
+- **Incluir**
+- **Listar**
+- **Atualizar** (quando aplicável)
+- **Excluir**
+- **Buscar por chave única (CPF ou Sigla)**
+- **Voltar**
+
+Esse fluxo permite navegar entre os módulos facilmente, dando acesso completo às funcionalidades de CRUD.
 
 ---
 
-## ⚙️ Tecnologias Utilizadas
+## 📁 Submenus Implementados
 
-- **Java 17+**
-- **JDBC (Java Database Connectivity)**
-- **Oracle Database (compatível com 12c+)**
-- **Maven**
-- **IntelliJ IDEA**
-- **Padrão DAO (Data Access Object)**
-
----
-
-## 🧠 Conceitos Aplicados
-
-- **Programação Orientada a Objetos (POO)**
-  - Encapsulamento  
-  - Composição entre classes  
-  - Reuso de código  
-
-- **Acesso a Banco de Dados com JDBC**
-  - Conexão e execução de queries SQL  
-  - Manipulação de dados em tabelas de Usuário, Criptomoeda e Aplicação  
-
-- **Estrutura em Camadas**
-  - `model` → Representa as entidades  
-  - `DAO` → Manipula dados no banco  
-  - `ConectDb` → Cria a conexão  
-  - `Main` → Interface de interação via terminal  
+### 🔹 Submenu de Usuário
+Permite:
+- Criar um novo usuário
+- Listar todos os usuários
+- Atualizar telefone
+- Remover usuário
+- Buscar usuário pelo CPF
 
 ---
 
-## 🧪 Execução
-
-1. **Clone o repositório:**
-   ```bash
-   git clone https://github.com/diogofrota/ativFase6.git
-   cd ativFase6
-   ```
-
-2. **Abra o projeto no IntelliJ IDEA (ou outra IDE compatível).**
-
-3. **Configure o banco de dados Oracle:**
-   - Crie as tabelas conforme o script SQL fornecido na pasta `db/`
-   - Ajuste as credenciais no arquivo `ConnectionFactory.java`
-
-4. **Compile e execute:**
-   ```bash
-   mvn compile
-   mvn exec:java
-   ```
-
-5. O sistema abrirá um menu interativo no console com as opções de **Usuário**, **Criptomoeda** e **Aplicação**.
+### 🔹 Submenu de Criptomoeda
+Permite:
+- Criar criptomoeda
+- Listar todas
+- Atualizar preço
+- Remover criptomoeda
+- Buscar pela sigla
 
 ---
 
-## 🧱 Exemplo de Menu
-
-```
-==== MENU PRINCIPAL ====
-1) Usuário
-2) Criptomoeda
-3) Aplicação
-0) Sair
-Escolha:
-```
-
-Cada módulo possui suas próprias opções de CRUD e retorna automaticamente ao menu principal.
+### 🔹 Submenu de Aplicação
+Permite:
+- Criar aplicação
+- Listar aplicações realizadas
+- Remover aplicação
 
 ---
 
-## 📚 Objetivo Educacional
-
-Este projeto foi desenvolvido como parte da **Fase 6 do curso de Engenharia de Software da FIAP**, com o objetivo de integrar os conceitos de **JDBC**, **DAO**, e **Programação Orientada a Objetos**, simulando um cenário real de controle de investimentos em criptomoedas.
+## 🧠 Uso de ArrayList (Collections)
+Antes de ler os dados no banco, os objetos podem ser manipulados em memória utilizando listas.  
+Isso facilita validações e verificações antes da persistência.
 
 ---
 
-## 👨‍💻 Autor
+## 🔍 Validações do Sistema
+O pacote **Validador** foi criado para garantir:
 
-**Major Diogo Frota**  
-📍 Polícia Militar do Estado do Rio de Janeiro  
-🎓 FIAP — Engenharia de Software & Defesa Cibernética  
-💻 Projetos em Java, Cibersegurança e Inovação Tecnológica  
-🔗 [LinkedIn](https://www.linkedin.com/in/diogofrota)
+- Dados obrigatórios preenchidos
+- CPF válido para usuários
+- Sigla válida e única para criptomoedas
+- Preços e valores numéricos dentro das regras
+- Evitar duplicações via consultas prévias ao BD
+
+---
+
+## 🗄️ Integração com Banco de Dados
+O projeto realiza leitura e gravação utilizando:
+
+- **ConnectionFactory** para abrir conexões
+- **DAOs especializados** para cada entidade
+- Insert, update, delete e select implementados individualmente
+- Scripts DDL/DML incluídos dentro da pasta `db`
+
+---
+
+## 🏛️ Estrutura do Projeto (árvore do código)
+
+- **src/**
+    - **ConectDb/**
+        - ConnectionFactory
+    - **DAO/**
+        - AplicaDAO
+        - CriptoDAO
+        - UsuariDAO
+    - **model/**
+        - Aplicacao
+        - Criptomoeda
+        - Usuario
+    - **Validador/**
+        - Validador
+    - Main
+- **db/**
+    - ddl/
+    - dml/
+- pom.xml
+- README.md
+
+---
+
+## 🚀 Conclusão
+O sistema atende integralmente às exigências:
+
+- Contém menus e submenus completos
+- Executa CRUD para todas as entidades
+- Aplica validações
+- Integra com banco de dados
+- Utiliza estrutura organizada com pacotes
+- Possui scripts de banco e DAO para cada módulo
+
+O projeto está pronto para entrega da Sprint.  
